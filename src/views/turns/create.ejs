@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <link rel="stylesheet" href="/css/form.css">
+</head>
+
+<body>
+    <%- include('../partials/header'); %>
+    <main class="contenedor">
+        <h1>Welcome to the Turnos Page modded</h1>
+        <section class="formulario-turno">
+            <h2>Reservá tu Turno</h2>
+            <form id="form-turno" action="/turnos/" method="POST" >
+              <!-- Servicio -->
+              <label for="service">Servicio:</label>
+              <select name="service" required>
+                <option value="" >-- Elegí un servicio --</option>
+                <% servicios.forEach( servicio => { %>
+                  <option value="<%= servicio.id %>"> <%= servicio.name %></option>
+                <% }) %> 
+              </select>
+      
+              <!-- Fecha y hora -->
+              <label for="date">Fecha:</label>
+              <input type="date" name="date" id="date" required />
+
+              <label for="hour">Hora:</label>
+              <select name="hour" id="hour" required>
+                <option value=""> -- Elegí un Horario --</option>
+              </select>
+              
+      
+              <!-- Datos del visitante -->
+              <div class="datos-visitante" id="datos-visitante">
+                <label for="client_name">Tu nombre:</label>
+                <input type="text" name="client_name" placeholder="Ej: Juan Pérez" />
+      
+                <label for="client_telephone">Teléfono:</label>
+                <input type="text" name="client_telephone" placeholder="Ej: 1123456789" />
+      
+                <label for="client_email">Email:</label>
+                <input type="email" name="client_email" placeholder="Ej: juan@mail.com" />
+              </div>
+      
+              <button type="submit">Reservar</button>
+            </form>
+          </section>
+    </main>
+    <script>
+      document.getElementById('date').addEventListener('change', async function() {
+        const date = this.value // Obtiene la fecha seleccionada
+        const hourSelect = document.getElementById('hour') // select de horas
+        hourSelect.innerHTML = '<option value="">-- Elegí un horario --</option>'; // Resetea las horas
+        if (!date) return;
+        try {
+          const response = await fetch(`/api/horarios-disponibles?date=${date}`); // Llama a la API con la fecha seleccionada
+          const data = await response.json(); // Convierte la respuesta a JSON
+
+          if (response.ok) {
+            // Agrega las horas disponibles al select
+            data.availableHours.forEach(hour => {
+              const option = document.createElement('option');
+              option.value = hour;
+              option.textContent = hour;
+              hourSelect.appendChild(option);
+            });
+          } else {
+            console.error(data.error || 'Error al obtener las horas disponibles');
+          }
+        } catch (error) {
+          console.error('Error en la solicitud: ', error);
+        }
+      });
+    </script>
+    
+</body>
+</html>

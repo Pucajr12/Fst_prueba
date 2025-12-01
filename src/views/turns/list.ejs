@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <link rel="stylesheet" href="/css/list.css">
+</head>
+<body>
+    <%- include('../partials/header'); %>
+    <main class="contenedor">
+        <h1>Turnos Reservados</h1>
+        <a href="/turnos/create">Crear
+        </a>
+        <div class="filtros">
+            <input type="date" id="filtroFecha" value="2025-04-12">
+            <select id="filtroServicio">
+              <option value="">Todos los servicios</option>
+              <option value="Corte de pelo">Corte de pelo</option>
+              <option value="Afeitado">Afeitado</option>
+              <option value="Combo">Combo Corte + Barba</option>
+            </select>
+            <input type="text" id="filtroNombre" placeholder="Buscar por nombre">
+        </div>
+        <div class="fecha-seleccionada">Turnos para el <span id="fechaMostrada">12/04/2025</span></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>HORA</th>
+                    <th>Client 1</th>
+                    <th>Client 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <%  hs.forEach(hora =>{
+                    turnosHora = turnos.filter(turnos => turnos.hour == hora) %>
+                    <tr>
+                        <td><%= hora.slice(0, -3) %></td>
+                        <% for (let i = 0; i < 2; i++) { %>
+                            <td>
+                            <% if (turnosHora[i]) { %>
+                                <div class="cliente-box">
+                                    <strong><%= turnosHora[i].client_name %> </strong> <br>
+                                    <em><%= turnosHora[i].service.name%></em> <br>
+                                    📞 <%= turnosHora[i].client_telephone %><br>
+                                    ✉️ <%= turnosHora[i].client_email %>
+                                </div>
+                        <%} else {%>
+                                Disponible**
+                            <% } %>
+                            </td>
+                        <% } %>
+                            
+
+                    </tr>
+
+                <% }) %>
+                
+                
+                
+                
+
+
+                <tr>
+                    <td>10:30 Man</td>
+                    <td>
+                        <div class="cliente-box corte">
+                            <strong>Lucas Gómez</strong><br>
+                            Corte de pelo<br>
+                            📞 1134567890<br>
+                            ✉️ lucas@example.com
+                            <button onclick="cancelarTurno('Lucas Gómez')">Cancelar</button>
+                        </div>
+                    </td>
+                    <td class="disponible">(Disponible)</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+        <a href="/turnos"> ir a /Turnos</a>
+    </main>
+</body>
+</html>
